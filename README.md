@@ -1,6 +1,6 @@
 # album-mcp-catalog
 
-This is an Album catalog for the ZebraHub remote-image example in the Album paper (Supplementary Section C, Fig. C1). It contains three study-authored demonstration solutions that are run in order through Album MCP:
+This is an Album catalog for the ZebraHub remote-image example in the Album paper (Annex C, Supplementary Figure 5 and Supplementary Table 2 of the Supplementary Information). It contains three demonstration solutions, written for that example, that are run in order through Album MCP:
 
 | Solution | Role |
 | --- | --- |
@@ -8,7 +8,7 @@ This is an Album catalog for the ZebraHub remote-image example in the Album pape
 | `zebrahub-demo:segment-nuclei-watershed:0.1.0` | Segments nuclei on the CPU with Gaussian smoothing, thresholding, and distance-transform watershed, and writes `labels.tif` |
 | `zebrahub-demo:measure-and-count:0.2.0` | Measures each object, writes `objects.csv` and `overlay.png`, and compares the object count with published track positions. Installing it downloads the ZebraHub track table (487 MB) once and checks its SHA-256. Each run extracts the rows for the image's time point. |
 
-The catalog's internal name is `zebrahub-demo`; that name appears in the solution coordinates. Commit `4e7abb3` is the catalog state used for the paper's recorded runs. Those runs used `measure-and-count:0.1.0`, which needs the t=425 track extract supplied separately; 0.1.0 remains in the catalog for that record. The three solutions were written for this example and are not reused community solutions.
+The catalog's internal name is `zebrahub-demo`; that name appears in the solution coordinates. The scripted control runs of the paper used the catalog at commit `4e7abb3` with `measure-and-count:0.1.0`, which needs the t=425 track extract supplied separately. The sessions with a language model used this public catalog with `measure-and-count:0.2.0`. Version 0.1.0 remains in the catalog for that record. The three solutions were written for this example and are not reused community solutions.
 
 ## Add the catalog
 
@@ -20,7 +20,7 @@ From an MCP client, call `album_add_catalog` with the same URL.
 
 ## Claude Code
 
-Set up the Album MCP server as described in the [album-mcp README](https://gitlab.com/album-app/album-mcp#using-with-claude-code). Then start Claude Code and give it this prompt, replacing `<output directory>` with an absolute path:
+Set up the Album MCP server as described in the [album-mcp README](https://gitlab.com/album-app/album-mcp). Then start Claude Code and give it this prompt, replacing `<output directory>` with an absolute path:
 
 ```text
 Use the Album tools. Add the Album catalog at https://github.com/album-app/album-mcp-catalog.git if it is not already registered, then inspect the available solutions and their arguments before running anything.
